@@ -2,27 +2,31 @@ import java.util.*;
 class Solution {
     public int solution(int storey) {
         int answer = 0;
-        String num = String.valueOf(storey);
-        String[] number = new String[num.length()];
-        for(int i = 0 ; i < num.length(); i++){
-            number[i] = String.valueOf(num.charAt(num.length()-1-i));
+        String number = String.valueOf(storey);
+        String[] num = new String[number.length()];
+        for(int i = 0; i < num.length; i++){
+            num[i] = String.valueOf(number.charAt(num.length - i - 1));
         }
-        
-        for(int i = 0; i < number.length-1; i++){
-            int now  = Integer.parseInt(number[i]);
-            int next = Integer.parseInt(number[i+1]);
-            if(now > 5 || (now == 5 && next >= 5)){
-                answer+=(10-now);
-                number[i+1] = String.valueOf(Integer.parseInt(number[i+1])+1);
-            }else{
-                answer+=now;
+        for(int i = 0; i < num.length-1; i++){
+            int ns = Integer.parseInt(num[i]);
+            if(ns > 5){
+                answer+=(10-ns);
+                num[i+1] = String.valueOf(Integer.parseInt(num[i+1])+1);
+            }else if(ns == 5){
+                answer+=5;
+                if(Integer.parseInt(num[i+1]) >= 5){
+                    num[i+1] = String.valueOf(Integer.parseInt(num[i+1])+1);
+                }
             }
-        }    
-        int lastnumber = Integer.parseInt(number[number.length-1]);
-        if(lastnumber > 5){
-            answer+=(10-lastnumber+1);
+            else{
+                answer+=ns;
+            }
+        }
+        int last = Integer.parseInt(num[num.length-1]);
+        if(last > 5){
+            answer+=(10-last)+1;
         }else{
-            answer+=lastnumber;
+            answer+=last;
         }
         return answer;
     }
