@@ -25,11 +25,12 @@ public class Main {
             visited = new boolean[5];
             back(0,0);
             if(ans > 0) {
-                System.out.println("YES");
+                sb.append("YES").append("\n");
             }else{
-                System.out.println("NO");
+                sb.append("NO").append("\n");
             }
         }
+        System.out.println(sb);
     }
 
     private static void back(int idx,int total){
