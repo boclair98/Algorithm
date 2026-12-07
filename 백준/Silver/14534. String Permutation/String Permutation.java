@@ -13,7 +13,7 @@ public class Main {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         t = Integer.parseInt(br.readLine());
         for(int i = 1; i<= t; i++){
-            System.out.println("Case # "+i+":");
+            sb.append("Case # ").append(i).append(":").append("\n");
             String word = br.readLine();
             arr = new char[word.length()];
             visited = new boolean[arr.length];
@@ -22,11 +22,12 @@ public class Main {
             }
             back("");
         }
+        System.out.println(sb);
     }
 
     private static void back(String w) {
         if(w.length() == arr.length){
-            System.out.println(w);
+            sb.append(w).append("\n");
             return;
         }
         for(int i = 0; i < arr.length; i++){
